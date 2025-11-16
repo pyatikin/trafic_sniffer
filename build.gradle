@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'com.pyatkin'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Pcap4J - Java wrapper for libpcap
+    implementation 'org.pcap4j:pcap4j-core:1.8.2'
+    implementation 'org.pcap4j:pcap4j-packetfactory-static:1.8.2'
+
+    // SLF4J for logging
+    implementation 'org.slf4j:slf4j-simple:1.7.36'
+
+    // Testing dependencies (optional)
+    testImplementation 'junit:junit:4.13.2'
+}
+application {
+    mainClass = 'com.pyatkin.TrafficSniffer'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
